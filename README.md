@@ -1,14 +1,16 @@
 # Automatic Street Light (Without Microcontroller)
 
+![License](https://img.shields.io/badge/License-MIT-yellow)
+
 A smart, energy-saving automatic street light system built using pure electronics—**no Arduino or microcontroller required**. The system detects approaching motion/vehicles and turns on street lights automatically to save power.
 
 ## Preview
 
 ### Physical Model
-![Automatic Street Light Physical Model](images/project%201.jpg)
+![Automatic Street Light Physical Model](<IMG_20260907_160208208.jpg>)
 
 ### Circuit Prototype (Tinkercad)
-![Circuit Diagram](images/automatic%20motion%20detect%20light.png)
+![Circuit Diagram](<automatic motion detect light.png>)
 
 ## Features
 
@@ -47,11 +49,13 @@ If you are building the Tinkercad PIR + LDR design on a breadboard:
 - **Add a current-limiting resistor:** Place a **220 Ω – 330 Ω** resistor in series with the LED to prevent it from burning out.
 - **Invert the LDR logic:** An LDR has *low* resistance in bright light and *high* resistance in darkness. To make the light turn on *only at night*, pair the LDR with a fixed resistor (voltage divider) and an NPN transistor (such as BC547 or 2N2222).
 
-## Repository Structure
+## Repository Files
 
-```text
-automatic-street-light/
-├── images/
-│   ├── automatic motion detect light.png
-│   └── project 1.jpg
-└── README.md
+- `README.md` — Project documentation
+- `project 1.jpg` — Physical 3-lamp road model photo
+- `automatic motion detect light.png` — Tinkercad circuit diagram
+- `LICENSE` — MIT License
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
