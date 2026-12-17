@@ -1,85 +1,57 @@
-# Automatic Street Light Controller
+# Automatic Street Light (Without Microcontroller)
 
-An energy-efficient, discrete analog electronic system designed to automatically switch street lights ON at dusk and OFF at dawn using Light Dependent Resistor (LDR) photo-sensing logic and transistor switching control.
+A smart, energy-saving automatic street light system built using pure electronics—**no Arduino or microcontroller required**. The system detects approaching motion/vehicles and turns on street lights automatically to save power.
 
----
+## Preview
 
-## 📌 Project Overview
+### Physical Model
+![Automatic Street Light Physical Model](images/project%201.jpg)
 
-Traditional street lighting systems often rely on manual operation or fixed timers, leading to significant power wastage when lights remain active during daylight hours. 
+### Circuit Prototype (Tinkercad)
+![Circuit Diagram](images/automatic%20motion%20detect%20light.png)
 
-This project implements an autonomous, reliable, and cost-effective controller circuit using discrete electronic components. It monitors ambient light intensity in real-time and toggles an electromagnetic relay to drive lighting loads (AC or DC) without manual intervention.
+## Features
 
----
+- **No microcontroller needed:** Runs entirely on simple hardware/analog sensor logic.
+- **Energy efficient:** Lights only turn on when motion or an object is detected.
+- **Low-cost & beginner-friendly:** Easy to build using commonly available sensors and a 9V battery.
+- **Scalable:** Demonstrated as both a single-light prototype (Tinkercad) and a 3-lamp road model.
 
-## ⚡ Circuit Operation & Working Principle
+## Components Used
 
-1. **Light Sensing Stage:**  
-   An LDR is placed in a potential divider network. During daylight, light falling on the LDR reduces its resistance, pulling the voltage divider output low.
-2. **Switching & Trigger Stage:**  
-   As ambient light drops (dusk/darkness), the LDR resistance rises sharply, increasing the base-emitter voltage ($V_{BE}$) across the switching transistor (e.g., BC547) past its $0.7\text{ V}$ threshold into saturation.
-3. **Load Actuation:**  
-   The collector current energizes the 5V/12V electromagnetic relay coil. A flyback diode (1N4007) is placed antiparallel across the coil to suppress back-EMF voltage spikes and protect the transistor.
-4. **Relay Output:**  
-   The relay contacts close (Normally Open to Common), turning the connected street light load ON during darkness and OFF when daylight returns.
+### Tinkercad Prototype (Single Light)
+- 1 × 9V Battery with clip
+- 1 × 5V Voltage Regulator (7805)
+- 1 × PIR Motion Sensor
+- 1 × LDR (Light Dependent Resistor)
+- 1 × LED
+- Connecting wires
 
----
+### Physical Model (3-Lamp Road)
+- 3 × IR Proximity Sensor modules
+- 3 × LEDs
+- Cardboard road base & paper lampposts
+- Power supply & connecting wires
 
-## 📊 Circuit Simulation & Diagrams
+## How It Works
 
-The circuit logic and voltage thresholds were verified through simulation prior to hardware implementation:
+1. **Power Regulation:** A 9V battery powers the circuit, and a **5V voltage regulator (7805)** steps the voltage down safely for the sensor.
+2. **Motion / Object Detection:**
+   - In the **Tinkercad prototype**, the PIR motion sensor detects movement and drives the LED through the LDR.
+   - In the **physical model**, three IR proximity sensors placed along the road detect approaching vehicles/objects and trigger their corresponding streetlights.
+3. **Power Savings:** When no object is detected, the lights stay off, reducing unnecessary energy consumption.
 
-| Circuit Diagram / Schematic | Simulation Waveform / Output |
-| :---: | :---: |
-| ![Circuit Diagram](docs/circuit_diagram.png) | ![Simulation Result](docs/simulation_result.jpg) |
+## Recommended Circuit Improvements (For Real Hardware)
 
-> **Simulation Note:** Shows the node voltage trigger and switching behavior as LDR resistance varies from daylight levels (low $\text{k}\Omega$) to darkness (high $\text{k}\Omega$ / $\text{M}\Omega$).
+If you are building the Tinkercad PIR + LDR design on a breadboard:
+- **Add a current-limiting resistor:** Place a **220 Ω – 330 Ω** resistor in series with the LED to prevent it from burning out.
+- **Invert the LDR logic:** An LDR has *low* resistance in bright light and *high* resistance in darkness. To make the light turn on *only at night*, pair the LDR with a fixed resistor (voltage divider) and an NPN transistor (such as BC547 or 2N2222).
 
----
-
-## 🛠️ Bill of Materials (BOM)
-
-| Component | Part / Value | Quantity | Purpose |
-| :--- | :--- | :---: | :--- |
-| **Light Sensor** | LDR (Light Dependent Resistor) | 1 | Detects ambient light levels |
-| **Switching Transistor** | BC547 / 2N2222 (NPN) | 1 | Relay driver switch |
-| **Relay** | 5V / 12V SPDT Relay | 1 | High-voltage load isolation |
-| **Flyback Diode** | 1N4007 | 1 | Back-EMF inductive spike suppression |
-| **Voltage Divider Resistor** | 10kΩ / 100kΩ Potentiometer | 1 | Sensitivity / threshold tuning |
-| **Base Resistor** | 1kΩ – 4.7kΩ | 1 | Current limiting for transistor base |
-| **Indicator / Load** | LED (with 330Ω resistor) or AC Bulb | 1 | Street light load |
-| **Power Supply** | 5V – 12V DC Source | 1 | Circuit operating rail |
-
----
-
-## 🔌 Connection & Wiring Table
-
-| Component Terminal | Connected To | Function |
-| :--- | :--- | :--- |
-| **LDR (Pin 1)** | $V_{CC}$ (Power Rail) | Voltage divider upper leg |
-| **LDR (Pin 2)** | Fixed Resistor / Potentiometer & Base Resistor | Sensing node |
-| **Fixed Resistor (Pin 2)** | GND | Voltage divider lower leg |
-| **Transistor Base** | Output of Base Resistor | Trigger input |
-| **Transistor Collector** | Relay Coil (Pin 1) & Diode Anode | Low-side coil switch |
-| **Transistor Emitter** | GND | Common ground reference |
-| **1N4007 Diode** | Cathode to $V_{CC}$, Anode to Collector | Flyback protection |
-| **Relay NO / COM** | External Load & Power Source | Light switching circuit |
-
----
-
-## 🚀 Testing & Verification
-
-1. **Ambient Light Check:** Measured LDR resistance under ambient room lighting to establish daylight baseline.
-2. **Darkness Response:** Covered the sensor; verified the transistor base voltage exceeded $0.7\text{ V}$, driving the transistor into saturation and energizing the relay.
-3. **Threshold Calibration:** Tuned the potentiometer/divider resistor to trigger exactly at dusk lighting levels.
-
----
-
-## 📂 Repository Structure
+## Repository Structure
 
 ```text
-├── docs/
-│   ├── circuit_diagram.png     # Wiring diagram / schematic view
-│   └── simulation_result.jpg   # Circuit simulation capture
-├── README.md                   # Project documentation
-└── LICENSE                     # Open-source license (MIT)
+automatic-street-light/
+├── images/
+│   ├── automatic motion detect light.png
+│   └── project 1.jpg
+└── README.md
